@@ -1,7 +1,7 @@
 {{-- Uniform Minimalist Liquid Glass Top Toolbar --}}
-<nav aria-label="Navigasi utama" class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3">
+<nav aria-label="Navigasi utama" class="sticky top-3 z-40 px-3 sm:px-6 pt-3 mb-6">
     <div data-refract
-         class="liquid-glass liquid-glass-rim max-w-5xl mx-auto h-16 px-4 sm:px-5 rounded-full flex items-center justify-between gap-3">
+         class="liquid-glass liquid-glass-rim max-w-5xl mx-auto h-16 px-4 sm:px-5 rounded-2xl border border-sky-200/10 flex items-center justify-between gap-3">
 
         {{-- Leading: Brand dengan Ikon Maskot Dompi --}}
         <a href="{{ route('transactions.index') }}" class="flex items-center gap-2.5 min-h-[44px] pr-2 hig-press">
@@ -28,7 +28,7 @@
                  x-transition:leave="transition ease-in duration-150"
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 scale-95"
-                 class="liquid-glass liquid-glass-popover liquid-glass-rim absolute right-0 mt-3 w-64 rounded-2xl p-2 z-50">
+                 class="bg-[#141923]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.75)] absolute right-0 mt-3 w-64 rounded-2xl p-2 z-50">
 
                 <div class="px-3 py-2.5">
                     <p class="text-[15px] font-semibold truncate" style="color: var(--label-primary);">

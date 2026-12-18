@@ -2,3 +2,162 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --bg-canvas: #0A0D12;
+    --glass-bg: rgba(24, 29, 39, 0.56);
+    --glass-bg-hover: rgba(34, 41, 55, 0.68);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-specular: rgba(255, 255, 255, 0.22);
+    --dompi-blue: #0A84FF;
+    --dompi-sky: #38BDF8;
+    --income-solid: #10B981;
+    --income-text: #4ADE80;
+    --expense-solid: #F43F5E;
+    --expense-text: #FB7185;
+
+    --bg-grouped: var(--bg-canvas);
+    --bg-card: rgba(24, 29, 39, 0.56);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --bg-input: rgba(24, 29, 39, 0.56);
+    --bg-input-focus: rgba(34, 41, 55, 0.68);
+    --bg-segment-track: rgba(24, 29, 39, 0.56);
+    --bg-segment-thumb: rgba(56, 189, 248, 0.25);
+    --balance-card-bg: linear-gradient(165deg, rgba(46, 56, 74, 0.62) 0%, rgba(18, 23, 33, 0.72) 100%);
+    --balance-card-border: rgba(255, 255, 255, 0.16);
+    --label-primary: #FFFFFF;
+    --label-secondary: #D4D4D8;
+    --label-tertiary: #A1A1AA;
+    --hairline: rgba(255, 255, 255, 0.10);
+    --sys-blue: var(--dompi-blue);
+    --sys-blue-hover: var(--dompi-sky);
+    --sys-blue-tint: rgba(56, 189, 248, 0.25);
+    --sys-green: var(--income-text);
+    --sys-green-vibrant: var(--income-solid);
+    --sys-green-tint: rgba(16, 185, 129, 0.16);
+    --sys-green-border: rgba(16, 185, 129, 0.45);
+    --sys-red: var(--expense-text);
+    --sys-red-vibrant: var(--expense-solid);
+    --sys-red-tint: rgba(244, 63, 94, 0.16);
+    --sys-red-border: rgba(244, 63, 94, 0.45);
+    --bubble-bg: rgba(24, 29, 39, 0.56);
+    --bubble-border: rgba(255, 255, 255, 0.12);
+    --bubble-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    --sheet-backdrop: rgba(10, 13, 18, 0.72);
+    --glass-bg: rgba(24, 29, 39, 0.56);
+    --glass-bg-popover: rgba(24, 29, 39, 0.78);
+    --glass-bg-solid: #181D27;
+    --glass-inset-top: rgba(255, 255, 255, 0.18);
+    --glass-rim-tl: rgba(255, 255, 255, 0.22);
+    --glass-rim-mid: rgba(255, 255, 255, 0.12);
+    --glass-rim-br: rgba(255, 255, 255, 0.12);
+    --ambient-top: rgba(10, 132, 255, 0.14);
+    --ambient-side: rgba(16, 185, 129, 0.08);
+}
+
+.dompi-ambient-bg {
+    background-color: #0A0D12;
+    background-image:
+        radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.08), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(10, 132, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.07), transparent 45%);
+    background-attachment: fixed;
+}
+
+.liquid-glass {
+    background: linear-gradient(180deg, rgba(38, 45, 58, 0.58) 0%, rgba(19, 24, 34, 0.62) 100%);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+        0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-hero {
+    background: linear-gradient(165deg, rgba(46, 56, 74, 0.62) 0%, rgba(18, 23, 33, 0.72) 100%);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
+        0 24px 48px -16px rgba(0, 0, 0, 0.75);
+}
+
+.hig-card,
+.hig-segmented,
+.hig-input,
+.qa-btn,
+.dompi-bubble {
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+.hig-card {
+    background: linear-gradient(180deg, rgba(38, 45, 58, 0.58) 0%, rgba(19, 24, 34, 0.62) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hig-balance-card {
+    background: linear-gradient(165deg, rgba(46, 56, 74, 0.62) 0%, rgba(18, 23, 33, 0.72) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        0 24px 48px -16px rgba(0, 0, 0, 0.75);
+}
+
+.qa-btn {
+    background: linear-gradient(180deg, rgba(38, 45, 58, 0.58) 0%, rgba(19, 24, 34, 0.62) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hig-segmented {
+    background: rgba(24, 29, 39, 0.56);
+}
+
+.hig-segment-item[data-active="true"] {
+    background: rgba(56, 189, 248, 0.25);
+    color: #FFFFFF;
+    border: 1px solid rgba(56, 189, 248, 0.50);
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.30);
+}
+
+.hig-input {
+    background: rgba(24, 29, 39, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hig-btn-primary {
+    background: linear-gradient(135deg, #0A84FF 0%, #38BDF8 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(10, 132, 255, 0.30);
+}
+
+.hig-btn-secondary {
+    background: rgba(24, 29, 39, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+}
+
+.qa-btn-expense:hover {
+    background: rgba(34, 41, 55, 0.68);
+    border-color: rgba(244, 63, 94, 0.50);
+}
+
+.qa-btn-income:hover {
+    background: rgba(34, 41, 55, 0.68);
+    border-color: rgba(16, 185, 129, 0.50);
+}
+
+.scroll-edge-top {
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 13, 18, 1) 0%,
+        rgba(10, 13, 18, 0.72) 55%,
+        transparent 100%
+    );
+}

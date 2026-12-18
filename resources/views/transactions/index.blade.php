@@ -42,6 +42,68 @@
     {{-- Metadata Transaksi JSON untuk Instant Filter & Edit Sheet --}}
     <script type="application/json" id="tx-meta-data">@json($txMeta)</script>
 
+    <script>
+    (() => {
+        function formatRupiah(value) {
+            const digits = String(value ?? '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+            if (!digits) return '';
+            return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        const isRupiahInput = (el) =>
+            el && el.matches && el.matches('input[data-rupiah-input], input[name="amount"][type="text"]');
+
+        document.addEventListener('keydown', (event) => {
+            if (!isRupiahInput(event.target)) return;
+
+            const allowedKeys = [
+                'Backspace', 'Delete', 'Tab', 'Escape', 'Enter',
+                'ArrowLeft', 'ArrowRight', 'Home', 'End'
+            ];
+            if (allowedKeys.includes(event.key) || event.ctrlKey || event.metaKey) return;
+
+            if (!/^[0-9]$/.test(event.key)) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener('input', (event) => {
+            if (!isRupiahInput(event.target)) return;
+
+            const input = event.target;
+            const start = input.selectionStart ?? input.value.length;
+            const digitsBeforeCursor = input.value.slice(0, start).replace(/\D/g, '').length;
+            const formatted = formatRupiah(input.value);
+            input.value = formatted;
+
+            if (document.activeElement === input && input.setSelectionRange) {
+                let newPosition = 0;
+                let counted = 0;
+                for (let i = 0; i < formatted.length && counted < digitsBeforeCursor; i++) {
+                    newPosition = i + 1;
+                    if (/\d/.test(formatted[i])) counted++;
+                }
+                input.setSelectionRange(newPosition, newPosition);
+            }
+        });
+
+        const formatInitial = () => {
+            document.querySelectorAll('input[data-rupiah-input], input[name="amount"][type="text"]').forEach((input) => {
+                if (input.value) input.value = formatRupiah(input.value);
+            });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', formatInitial);
+        } else {
+            formatInitial();
+        }
+
+        window.formatRupiah = formatRupiah;
+        window.formatRibuan = formatRupiah;
+    })();
+    </script>
+
     <div class="max-w-5xl mx-auto px-4 sm:px-6"
          x-data="{
              type: '',
@@ -69,7 +131,7 @@
              openEdit(id) {
                  const found = this.items.find(i => i.id === id);
                  if (!found) return;
-                 this.editItem = { ...found };
+                 this.editItem = { ...found, amount: formatRibuan(found.amount) };
                  this.editOpen = true;
              },
              get visibleItems() {
@@ -92,21 +154,6 @@
          }"
          @keydown.escape.window="addOpen = false; editOpen = false">
 
-        {{-- Notifikasi Sukses --}}
-        @if (session('success'))
-            <div role="status"
-                 class="hig-card px-4 py-3.5 mb-6 flex items-center gap-3"
-                 style="border-left: 3px solid var(--sys-green-vibrant);">
-                <span class="w-7 h-7 rounded-full flex items-center justify-center shrink-0"
-                      style="background: var(--sys-green-tint); color: var(--sys-green);">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                    </svg>
-                </span>
-                <p class="text-[14px] font-medium" style="color: var(--label-primary);">{{ session('success') }}</p>
-            </div>
-        @endif
-
         {{-- Responsive Bento Grid: 1 Kolom di Mobile, 2 Kolom (5:7) di Desktop --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
 
@@ -115,9 +162,8 @@
 
                 {{-- 2 Tombol Aksi Cepat (DI ATAS KARTU SALDO): (-) Pengeluaran & (+) Pemasukan --}}
                 <div class="grid grid-cols-2 gap-3">
-                    <button type="button" @click="openAdd('expense')" class="qa-btn qa-btn-expense">
-                        <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                              style="background: var(--sys-red-tint); color: var(--sys-red);">
+                    <button type="button" @click="openAdd('expense')" class="qa-btn qa-btn-expense group">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-rose-500 text-white shadow-[0_0_20px_rgba(244,63,94,0.45)] group-hover:bg-rose-400 transition-colors">
                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/>
                             </svg>
@@ -126,15 +172,14 @@
                             <p class="text-[15px] font-semibold leading-tight truncate" style="color: var(--label-primary);">
                                 Pengeluaran
                             </p>
-                            <p class="text-[12px] mt-0.5 truncate" style="color: var(--sys-red);">
+                            <p class="text-[12px] mt-0.5 truncate text-rose-300/90">
                                 Catat keluar
                             </p>
                         </div>
                     </button>
 
-                    <button type="button" @click="openAdd('income')" class="qa-btn qa-btn-income">
-                        <span class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                              style="background: var(--sys-green-tint); color: var(--sys-green);">
+                    <button type="button" @click="openAdd('income')" class="qa-btn qa-btn-income group">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.45)] group-hover:bg-emerald-400 transition-colors">
                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/>
                             </svg>
@@ -143,7 +188,7 @@
                             <p class="text-[15px] font-semibold leading-tight truncate" style="color: var(--label-primary);">
                                 Pemasukan
                             </p>
-                            <p class="text-[12px] mt-0.5 truncate" style="color: var(--sys-green);">
+                            <p class="text-[12px] mt-0.5 truncate text-emerald-300/90">
                                 Catat masuk
                             </p>
                         </div>
@@ -151,13 +196,14 @@
                 </div>
 
                 {{-- Unified Balance Card (Pro Fintech Tonal Gradient) --}}
-                <section aria-label="Ringkasan saldo" class="hig-balance-card p-6">
+                <section aria-label="Ringkasan saldo" class="hig-balance-card relative overflow-hidden p-6">
+                    <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/70 to-transparent"></div>
+                    <div class="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl"></div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[14px] font-medium" style="color: var(--label-secondary);">
                             Sisa saldo
                         </span>
-                        <span class="px-2.5 py-1 rounded-full text-[12px] font-medium tabular-nums"
-                              style="background: var(--bg-input); color: var(--label-secondary);">
+                        <span class="px-3 py-1 rounded-full text-[12px] font-medium tabular-nums bg-white/10 border border-white/15 text-zinc-200">
                             {{ $transactions->count() }} transaksi
                         </span>
                     </div>
@@ -212,7 +258,7 @@
             {{-- KOLOM KANAN: Filter, Live Search & Riwayat Transaksi --}}
             <section aria-label="Riwayat transaksi" class="lg:col-span-7 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="hig-segmented w-full sm:w-auto" role="tablist" aria-label="Filter jenis transaksi">
+                    <div class="liquid-glass hig-segmented w-full sm:w-auto p-1.5 rounded-2xl flex items-center gap-1" role="tablist" aria-label="Filter jenis transaksi">
                         <button type="button" role="tab" @click="type = ''"
                                 :aria-selected="type === ''"
                                 :data-active="type === '' ? 'true' : 'false'"
@@ -241,7 +287,7 @@
                         <input type="text" x-model="search"
                                placeholder="Cari transaksi..."
                                aria-label="Cari transaksi"
-                               class="hig-input pl-10 pr-9">
+                               class="hig-input liquid-glass rounded-2xl pl-11 pr-9 py-3 text-sm text-white placeholder:text-zinc-400 focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/20 outline-none transition-all">
                         <button type="button" x-show="search.length > 0" x-cloak @click="search = ''"
                                 aria-label="Hapus pencarian"
                                 class="absolute right-2 w-7 h-7 rounded-full flex items-center justify-center hig-press"
@@ -270,7 +316,7 @@
                             {{ $dateHeading }}
                         </h2>
 
-                        <div class="hig-card overflow-hidden">
+                        <div class="liquid-glass rounded-3xl divide-y divide-white/10 overflow-hidden">
                             @foreach ($dayItems as $item)
                                 <button type="button"
                                         x-show="matches({{ $item->id }})"
@@ -280,9 +326,7 @@
 
                                     {{-- Ikon Panah Bawah Hijau (Pemasukan) / Panah Atas Merah (Pengeluaran) --}}
                                     <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                                        <span class="w-10 h-10 rounded-[13px] flex items-center justify-center shrink-0"
-                                              style="background: {{ $item->type === 'income' ? 'var(--sys-green-tint)' : 'var(--sys-red-tint)' }};
-                                                     color: {{ $item->type === 'income' ? 'var(--sys-green)' : 'var(--sys-red)' }};">
+                                        <span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-white {{ $item->type === 'income' ? 'bg-emerald-500 shadow-[0_4px_14px_rgba(16,185,129,0.35)]' : 'bg-rose-500 shadow-[0_4px_14px_rgba(244,63,94,0.35)]' }}">
                                             @if ($item->type === 'income')
                                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0l6-6m-6 6l-6-6"/>
@@ -306,8 +350,7 @@
 
                                     {{-- Nominal + Chevron --}}
                                     <div class="flex items-center gap-2 shrink-0">
-                                        <p class="text-[15px] sm:text-[16px] font-semibold tabular-nums text-right"
-                                           style="color: {{ $item->type === 'income' ? 'var(--sys-green)' : 'var(--label-primary)' }};">
+                                        <p class="text-sm font-bold tabular-nums text-right {{ $item->type === 'income' ? 'text-emerald-400' : 'text-rose-400' }}">
                                             {{ $item->type === 'income' ? '+' : '-' }} Rp {{ number_format($item->amount, 0, ',', '.') }}
                                         </p>
                                         <svg class="w-4 h-4 shrink-0" style="color: var(--label-tertiary);"
@@ -409,8 +452,9 @@
                         <label for="qa-amount" class="block text-[13px] font-medium mb-1.5" style="color: var(--label-secondary);">
                             Nominal (Rp)
                         </label>
-                        <input id="qa-amount" x-ref="addAmount" type="number" name="amount" value="{{ old('amount') }}"
-                               min="1" required placeholder="0"
+                        <input id="qa-amount" x-ref="addAmount" type="text" name="amount" inputmode="numeric"
+                               pattern="[0-9.]*" autocomplete="off" data-rupiah-input value="{{ old('amount') }}"
+                               required placeholder="0"
                                class="hig-input tabular-nums text-[24px] font-bold min-h-[56px]">
                         @error('amount') <p class="text-[13px] mt-1" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
@@ -531,8 +575,11 @@
                         <label for="ed-amount" class="block text-[13px] font-medium mb-1.5" style="color: var(--label-secondary);">
                             Nominal (Rp)
                         </label>
-                        <input id="ed-amount" type="number" name="amount" x-model="editItem.amount"
-                               min="1" required
+                        <input id="ed-amount" type="text" name="amount" inputmode="numeric"
+                               pattern="[0-9.]*" autocomplete="off" data-rupiah-input
+                               :value="editItem.amount"
+                               @input="editItem.amount = formatRibuan($event.target.value)"
+                               required
                                class="hig-input tabular-nums text-[22px] font-bold min-h-[52px]">
                     </div>
 
@@ -611,11 +658,11 @@
              x-transition:leave-start="opacity-100 scale-100 translate-y-0"
              x-transition:leave-end="opacity-0 scale-90 translate-y-2"
              role="dialog" aria-label="Pesan dari Dompi"
-             class="dompi-bubble">
+             class="dompi-bubble liquid-glass max-w-[280px] rounded-2xl px-4 py-2.5 text-xs">
 
-            <div class="flex items-start justify-between gap-2 mb-1.5">
-                <span class="text-[13px] font-semibold" style="color: var(--sys-blue);">
-                    Dompi
+            <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-semibold text-white">
+                    Dompi:
                 </span>
                 <button type="button" @click="close()" aria-label="Tutup pesan Dompi"
                         class="-mt-1.5 -mr-1.5 w-8 h-8 rounded-full flex items-center justify-center hig-press hover:bg-black/5 dark:hover:bg-white/10"
@@ -626,14 +673,14 @@
                 </button>
             </div>
 
-            <p class="text-[14px] leading-relaxed" style="color: var(--label-primary);">
-                Hai! Sebentar lagi kamu bisa catat pengeluaran cukup lewat <strong class="font-semibold">Chat AI WhatsApp</strong> lho—langsung masuk ke dashboard ini.
+            <p class="text-xs leading-relaxed max-w-[280px] text-zinc-200">
+                Hai! Sebentar lagi kamu bisa catat pengeluaran cukup lewat <strong class="text-white font-semibold">Chat AI WhatsApp</strong> lho—langsung masuk ke dashboard ini.
             </p>
 
-            <div class="mt-3.5">
+            <div class="mt-2">
                 <a href="{{ route('upcoming.whatsapp') }}"
-                   class="hig-btn-primary hig-press w-full text-[14px]">
-                    Detail
+                   class="font-semibold text-sky-400 hover:text-sky-300 transition-colors">
+                    Detail &rsaquo;
                 </a>
             </div>
         </div>
@@ -648,4 +695,60 @@
             <span class="dompi-ground-shadow" aria-hidden="true"></span>
         </button>
     </div>
+    @if (session('success') || session('status') || session('error'))
+        @php
+            $isError = session()->has('error');
+            $toastMessage = session('error') ?? session('success') ?? session('status');
+        @endphp
+
+        <div id="dompetku-toast" role="status" aria-live="polite"
+             class="fixed top-5 left-1/2 -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0 z-50 flex items-center gap-3 w-[calc(100%-2rem)] sm:w-auto max-w-sm px-4 py-3.5 rounded-2xl backdrop-blur-xl shadow-2xl border transition-all duration-300 ease-out opacity-0 -translate-y-3
+             {{ $isError
+                 ? 'bg-slate-900/90 border-rose-500/40 text-rose-100'
+                 : 'bg-slate-900/90 border-emerald-500/35 text-slate-100' }}">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full {{ $isError ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400' }}">
+                @if ($isError)
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                @else
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                @endif
+            </span>
+
+            <p class="text-sm font-medium leading-snug flex-1">{{ $toastMessage }}</p>
+
+            <button type="button" id="dompetku-toast-close" aria-label="Tutup notifikasi"
+                    class="shrink-0 rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <script>
+        (() => {
+            const toast = document.getElementById('dompetku-toast');
+            if (!toast) return;
+
+            const dismiss = () => {
+                toast.classList.add('opacity-0', '-translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                setTimeout(() => toast.remove(), 300);
+            };
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', '-translate-y-3');
+                toast.classList.add('opacity-100', 'translate-y-0');
+            });
+
+            let timer = setTimeout(dismiss, 3500);
+            toast.addEventListener('mouseenter', () => clearTimeout(timer));
+            toast.addEventListener('mouseleave', () => {
+                timer = setTimeout(dismiss, 1800);
+            });
+
+            document.getElementById('dompetku-toast-close')?.addEventListener('click', () => {
+                clearTimeout(timer);
+                dismiss();
+            });
+        })();
+        </script>
+    @endif
 </x-app-layout>

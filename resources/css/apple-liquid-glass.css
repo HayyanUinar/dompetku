@@ -4,74 +4,91 @@
    ========================================================================== */
 
 :root {
+  /* Midnight Ocean — Varian A (60-30-10) */
+  --dompi-canvas: #060B16;
+  --dompi-surface: #0F172A;
+  --dompi-elevated: #162238;
+  --dompi-border: rgba(148, 197, 255, 0.10);
+  --dompi-border-strong: rgba(56, 189, 248, 0.24);
+  --dompi-accent: #0070F3;
+  --dompi-accent-light: #38BDF8;
+  --dompi-accent-tint: rgba(10, 132, 255, 0.16);
+  --dompi-income: #34D399;
+  --dompi-income-tint: rgba(52, 211, 153, 0.14);
+  --dompi-expense: #FB7185;
+  --dompi-expense-tint: rgba(251, 113, 133, 0.14);
+  --dompi-text-primary: #F8FAFC;
+  --dompi-text-secondary: #94A3B8;
+  --dompi-text-muted: #64748B;
+
   --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, monospace;
 
-  /* Brand & Semantic Palette — Light Mode (Crisp, High-Contrast Fintech) */
-  --sys-blue: #2563EB;
-  --sys-blue-hover: #1D4ED8;
-  --sys-blue-tint: rgba(37, 99, 235, 0.10);
+  /* Brand & Semantic Palette — Midnight Ocean */
+  --sys-blue: #0070F3;
+  --sys-blue-hover: #38BDF8;
+  --sys-blue-tint: rgba(10, 132, 255, 0.16);
 
-  --sys-green: #059669;
+  --sys-green: #34D399;
   --sys-green-vibrant: #10B981;
-  --sys-green-tint: rgba(16, 185, 129, 0.11);
-  --sys-green-border: rgba(16, 185, 129, 0.24);
+  --sys-green-tint: rgba(52, 211, 153, 0.14);
+  --sys-green-border: rgba(52, 211, 153, 0.24);
 
-  --sys-red: #E11D48;
+  --sys-red: #FB7185;
   --sys-red-vibrant: #F43F5E;
-  --sys-red-tint: rgba(244, 63, 94, 0.10);
+  --sys-red-tint: rgba(251, 113, 133, 0.14);
   --sys-red-border: rgba(244, 63, 94, 0.24);
 
   --sys-indigo: #4F46E5;
 
   /* Labels (WCAG AA+) */
-  --label-primary: #0F172A;
-  --label-secondary: #64748B;
-  --label-tertiary: #94A3B8;
+  --label-primary: #F8FAFC;
+  --label-secondary: #94A3B8;
+  --label-tertiary: #64748B;
 
   /* Content Layer Surfaces — Opaque */
-  --bg-grouped: #F4F6FA;
-  --bg-card: #FFFFFF;
-  --card-border: rgba(15, 23, 42, 0.06);
-  --balance-card-bg: linear-gradient(155deg, #FFFFFF 0%, #F8FAFF 100%);
-  --balance-card-border: rgba(37, 99, 235, 0.12);
+  --bg-grouped: #060B16;
+  --bg-card: #0F172A;
+  --card-border: rgba(148, 197, 255, 0.10);
+  --balance-card-bg: linear-gradient(155deg, #162238 0%, #0F172A 58%, #0F172A 100%);
+  --balance-card-border: rgba(56, 189, 248, 0.20);
 
-  --bg-input: rgba(15, 23, 42, 0.05);
-  --bg-input-focus: #FFFFFF;
-  --bg-segment-track: rgba(15, 23, 42, 0.06);
-  --bg-segment-thumb: #FFFFFF;
+  --bg-input: #162238;
+  --bg-input-focus: #162238;
+  --bg-segment-track: #0F172A;
+  --bg-segment-thumb: rgba(14, 165, 233, 0.15);
 
   /* Quick Action Tonal Surfaces */
-  --qa-expense-bg: #FFFFFF;
-  --qa-expense-hover: #FFF1F2;
-  --qa-income-bg: #FFFFFF;
-  --qa-income-hover: #ECFDF5;
+  --qa-expense-bg: #0F172A;
+  --qa-expense-hover: #162238;
+  --qa-income-bg: #0F172A;
+  --qa-income-hover: #162238;
 
   /* Hairlines & Elevation */
-  --hairline: rgba(15, 23, 42, 0.08);
-  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
-  --thumb-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), 0 1px 1px rgba(15, 23, 42, 0.04);
+  --hairline: rgba(148, 197, 255, 0.10);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 32px rgba(0, 0, 0, 0.30);
+  --thumb-shadow: 0 2px 8px rgba(0, 112, 243, 0.18);
 
   /* Liquid Glass — Chrome Layer Only */
-  --glass-bg: rgba(255, 255, 255, 0.76);
-  --glass-bg-popover: rgba(255, 255, 255, 0.88);
-  --glass-bg-solid: #F8FAFC;
-  --glass-inset-top: rgba(255, 255, 255, 0.92);
-  --glass-rim-tl: rgba(255, 255, 255, 0.96);
-  --glass-rim-mid: rgba(15, 23, 42, 0.06);
-  --glass-rim-br: rgba(255, 255, 255, 0.65);
-  --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --glass-bg: rgba(15, 23, 42, 0.85);
+  --glass-bg-popover: rgba(15, 23, 42, 0.92);
+  --glass-bg-solid: #0F172A;
+  --glass-inset-top: rgba(148, 197, 255, 0.10);
+  --glass-rim-tl: rgba(148, 197, 255, 0.18);
+  --glass-rim-mid: rgba(56, 189, 248, 0.10);
+  --glass-rim-br: rgba(148, 197, 255, 0.10);
+  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.35);
 
   /* Single Subtle Architectural Ambient (Zero Neon Slop) */
-  --ambient-top: rgba(37, 99, 235, 0.07);
-  --ambient-side: rgba(79, 70, 229, 0.04);
+  --ambient-top: rgba(0, 112, 243, 0.12);
+  --ambient-side: rgba(56, 189, 248, 0.06);
 
   /* Speech Bubble & Sheet */
-  --bubble-bg: #FFFFFF;
-  --bubble-border: rgba(15, 23, 42, 0.10);
-  --bubble-shadow: 0 16px 36px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
-  --mascot-shadow-color: rgba(15, 23, 42, 0.18);
-  --sheet-backdrop: rgba(15, 23, 42, 0.42);
+  --bubble-bg: rgba(15, 23, 42, 0.95);
+  --bubble-border: rgba(56, 189, 248, 0.20);
+  --bubble-shadow: 0 18px 40px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --mascot-shadow-color: rgba(0, 0, 0, 0.55);
+  --sheet-backdrop: rgba(4, 6, 12, 0.68);
 
   /* Motion */
   --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
@@ -80,9 +97,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --sys-blue: #3B82F6;
-    --sys-blue-hover: #60A5FA;
-    --sys-blue-tint: rgba(59, 130, 246, 0.16);
+    --sys-blue: #0070F3;
+    --sys-blue-hover: #38BDF8;
+    --sys-blue-tint: rgba(10, 132, 255, 0.16);
 
     --sys-green: #34D399;
     --sys-green-vibrant: #10B981;
@@ -101,29 +118,29 @@
     --label-tertiary: #64748B;
 
     /* Elevated Obsidian-Slate Layers (Distinct Base vs Card vs Balance Hero) */
-    --bg-grouped: #090B10;
-    --bg-card: #12151E;
-    --card-border: rgba(255, 255, 255, 0.07);
-    --balance-card-bg: linear-gradient(155deg, #1A2033 0%, #131722 52%, #10131C 100%);
-    --balance-card-border: rgba(96, 165, 250, 0.18);
+    --bg-grouped: #060B16;
+    --bg-card: #0F172A;
+    --card-border: rgba(148, 197, 255, 0.10);
+    --balance-card-bg: linear-gradient(155deg, #162238 0%, #0F172A 58%, #0F172A 100%);
+    --balance-card-border: rgba(56, 189, 248, 0.20);
 
-    --bg-input: rgba(255, 255, 255, 0.06);
-    --bg-input-focus: #1B202E;
-    --bg-segment-track: #12151E;
-    --bg-segment-thumb: #232838;
+    --bg-input: #162238;
+    --bg-input-focus: #162238;
+    --bg-segment-track: #0F172A;
+    --bg-segment-thumb: rgba(14, 165, 233, 0.15);
 
-    --qa-expense-bg: linear-gradient(160deg, #1E141A 0%, #16131A 100%);
-    --qa-expense-hover: linear-gradient(160deg, #281820 0%, #1B151E 100%);
-    --qa-income-bg: linear-gradient(160deg, #111F1C 0%, #12191C 100%);
-    --qa-income-hover: linear-gradient(160deg, #142924 0%, #152122 100%);
+    --qa-expense-bg: #0F172A;
+    --qa-expense-hover: #162238;
+    --qa-income-bg: #0F172A;
+    --qa-income-hover: #162238;
 
     --hairline: rgba(255, 255, 255, 0.08);
     --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 32px rgba(0, 0, 0, 0.30);
     --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.40);
 
-    --glass-bg: rgba(18, 21, 30, 0.72);
-    --glass-bg-popover: rgba(22, 26, 38, 0.88);
-    --glass-bg-solid: #141824;
+    --glass-bg: rgba(15, 23, 42, 0.85);
+    --glass-bg-popover: rgba(15, 23, 42, 0.92);
+    --glass-bg-solid: #0F172A;
     --glass-inset-top: rgba(255, 255, 255, 0.14);
     --glass-rim-tl: rgba(255, 255, 255, 0.28);
     --glass-rim-mid: rgba(255, 255, 255, 0.05);
@@ -133,8 +150,8 @@
     --ambient-top: rgba(37, 99, 235, 0.14);
     --ambient-side: rgba(79, 70, 229, 0.09);
 
-    --bubble-bg: #171B26;
-    --bubble-border: rgba(255, 255, 255, 0.12);
+    --bubble-bg: rgba(15, 23, 42, 0.95);
+    --bubble-border: rgba(56, 189, 248, 0.20);
     --bubble-shadow: 0 18px 40px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.35);
     --mascot-shadow-color: rgba(0, 0, 0, 0.55);
     --sheet-backdrop: rgba(4, 6, 12, 0.68);
@@ -267,7 +284,8 @@ body.apple-body {
   border: 1px solid var(--balance-card-border);
   border-radius: 24px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(56, 189, 248, 0.16),
+    0 20px 50px -20px rgba(0, 112, 243, 0.22),
     var(--card-shadow);
 }
 
@@ -283,7 +301,7 @@ body.apple-body {
 }
 
 .hig-list-row:hover {
-  background-color: rgba(148, 163, 184, 0.06);
+  background-color: rgba(22, 34, 56, 0.70);
 }
 
 .hig-list-row.has-hairline::before {
@@ -318,20 +336,22 @@ body.apple-body {
 
 .qa-btn-expense {
   background: var(--qa-expense-bg);
-  border: 1px solid var(--sys-red-border);
+  border: 1px solid var(--dompi-border);
 }
 
 .qa-btn-expense:hover {
   background: var(--qa-expense-hover);
+  border-color: rgba(251, 113, 133, 0.35);
 }
 
 .qa-btn-income {
   background: var(--qa-income-bg);
-  border: 1px solid var(--sys-green-border);
+  border: 1px solid var(--dompi-border);
 }
 
 .qa-btn-income:hover {
   background: var(--qa-income-hover);
+  border-color: rgba(52, 211, 153, 0.35);
 }
 
 /* ========================================================================== 
@@ -423,8 +443,8 @@ body.apple-body {
 .hig-input:focus {
   outline: none;
   background: var(--bg-input-focus);
-  border-color: var(--sys-blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+  border-color: rgba(56, 189, 248, 0.50);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.20);
 }
 
 /* Segmented Control */
@@ -454,8 +474,9 @@ body.apple-body {
 }
 
 .hig-segment-item[data-active="true"] {
-  background: var(--bg-segment-thumb);
-  color: var(--label-primary);
+  background: var(--sys-blue-tint);
+  color: var(--sys-blue-hover);
+  border: 1px solid var(--dompi-border-strong);
   font-weight: 600;
   box-shadow: var(--thumb-shadow);
 }
@@ -509,6 +530,8 @@ body.apple-body {
   background: var(--bubble-bg);
   border: 1px solid var(--bubble-border);
   box-shadow: var(--bubble-shadow);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
   transform-origin: bottom right;
 }
 

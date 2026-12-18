@@ -39,14 +39,17 @@ class TransactionController extends Controller
 
     public function store(Request $request)
     {
+        $request->merge([
+            'amount' => preg_replace('/\D/', '', (string) $request->input('amount')),
+        ]);
 
         $validated = $request->validate([
-            'title'            => 'required|string|max:100',
-            'type'             => 'required|in:income,expense',
-            'category'         => 'required|string|max:50',
-            'amount'           => 'required|integer|min:1',
+            'title' => 'required|string|max:100',
+            'type' => 'required|in:income,expense',
+            'category' => 'required|string|max:50',
+            'amount' => 'required|integer|min:1',
             'transaction_date' => 'required|date',
-            'notes'            => 'nullable|string|max:500',
+            'notes' => 'nullable|string|max:500',
         ]);
 
         /** @var User $user */
@@ -69,13 +72,17 @@ class TransactionController extends Controller
     {
         abort_if($transaction->user_id !== Auth::id(), 403);
 
+        $request->merge([
+            'amount' => preg_replace('/\D/', '', (string) $request->input('amount')),
+        ]);
+
         $validated = $request->validate([
-            'title'            => 'required|string|max:100',
-            'type'             => 'required|in:income,expense',
-            'category'         => 'required|string|max:50',
-            'amount'           => 'required|integer|min:1',
+            'title' => 'required|string|max:100',
+            'type' => 'required|in:income,expense',
+            'category' => 'required|string|max:50',
+            'amount' => 'required|integer|min:1',
             'transaction_date' => 'required|date',
-            'notes'            => 'nullable|string|max:500',
+            'notes' => 'nullable|string|max:500',
         ]);
 
         $transaction->update($validated);

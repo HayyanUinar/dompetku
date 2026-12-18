@@ -59,8 +59,9 @@
                         <label for="amount" class="block text-[14px] font-medium mb-1.5" style="color: var(--label-secondary);">
                             Nominal (Rp)
                         </label>
-                        <input id="amount" type="number" name="amount" value="{{ old('amount') }}" min="1" required
-                               placeholder="25000"
+                        <input id="amount" type="text" name="amount" inputmode="numeric"
+                               pattern="[0-9.]*" autocomplete="off" data-rupiah-input
+                               value="{{ old('amount') }}" required placeholder="0"
                                class="hig-input tabular-nums">
                         @error('amount') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
@@ -117,4 +118,35 @@
             </form>
         </div>
     </div>
+
+    <script>
+    (() => {
+        function formatRupiah(value) {
+            const digits = String(value ?? '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+            if (!digits) return '';
+            return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        const isRupiahInput = (el) =>
+            el && el.matches && el.matches('input[data-rupiah-input], input[name="amount"][type="text"]');
+
+        document.addEventListener('keydown', (event) => {
+            if (!isRupiahInput(event.target)) return;
+            const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+            if (allowedKeys.includes(event.key) || event.ctrlKey || event.metaKey) return;
+            if (!/^[0-9]$/.test(event.key)) event.preventDefault();
+        });
+
+        document.addEventListener('input', (event) => {
+            if (!isRupiahInput(event.target)) return;
+            event.target.value = formatRupiah(event.target.value);
+        });
+
+        document.querySelectorAll('input[data-rupiah-input], input[name="amount"][type="text"]').forEach((input) => {
+            if (input.value) input.value = formatRupiah(input.value);
+        });
+
+        window.formatRupiah = formatRupiah;
+    })();
+    </script>
 </x-app-layout>

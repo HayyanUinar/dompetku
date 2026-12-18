@@ -11,7 +11,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="apple-body min-h-screen antialiased">
+    <body class="apple-body dompi-ambient-bg text-zinc-50 min-h-screen antialiased">
         {{-- Scroll edge dissolve di balik toolbar --}}
         <div class="scroll-edge-top" aria-hidden="true"></div>
 
@@ -19,7 +19,7 @@
         @include('layouts.navigation')
 
         {{-- Content Layer (mulai di bawah toolbar, konten scroll melewati balik kaca) --}}
-        <main role="main" class="pt-24 pb-28 sm:pb-16">
+        <main role="main" class="pt-6 pb-28 sm:pb-16">
             @isset($header)
                 <header class="max-w-5xl mx-auto px-4 sm:px-6 mb-6">
                     {{ $header }}
