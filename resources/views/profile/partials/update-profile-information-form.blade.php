@@ -45,25 +45,26 @@
                     @endif
                 </div>
 
-                <div>
-                    <label for="whatsapp_number" class="block text-sm font-medium text-zinc-300 mb-1.5">
-                        Nomor WhatsApp (untuk Dompi AI)
-                    </label>
-                    <input
-                        id="whatsapp_number"
-                        name="whatsapp_number"
-                        type="text"
-                        inputmode="numeric"
-                        placeholder="Contoh: 6281234567890"
-                        value="{{ old('whatsapp_number', $user->whatsapp_number) }}"
-                        class="dompi-input w-full rounded-xl px-4 py-2.5 text-sm"
-                    >
-                    <p class="mt-1 text-xs text-zinc-400">
-                        Gunakan format 628xxx (atau 08xxx, akan otomatis dikonversi ke 628xxx).
-                    </p>
-                    <x-input-error class="mt-2" :messages="$errors->get('whatsapp_number')" />
-                </div>
             @endif
+        </div>
+
+        <div>
+            <label for="whatsapp_number" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                Nomor WhatsApp (untuk Dompi AI)
+            </label>
+            <input
+                id="whatsapp_number"
+                name="whatsapp_number"
+                type="text"
+                inputmode="numeric"
+                placeholder="628xxxxxxxxxx"
+                value="{{ old('whatsapp_number', $user->whatsapp_number) }}"
+                class="dompi-input w-full rounded-xl px-4 py-2.5 text-sm"
+            >
+            <p class="mt-1 text-xs text-zinc-400">
+                Gunakan format 628xxx (atau 08xxx, akan otomatis dikonversi ke 628xxx).
+            </p>
+            <x-input-error class="mt-2" :messages="$errors->get('whatsapp_number')" />
         </div>
 
         <div class="flex items-center gap-4">

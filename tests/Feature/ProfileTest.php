@@ -18,7 +18,68 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->get('/profile');
 
-        $response->assertOk();
+        $response
+            ->assertOk()
+            ->assertSee('name="whatsapp_number"', false)
+            ->assertSee('placeholder="628xxxxxxxxxx"', false);
+    }
+
+    public function test_ai_whatsapp_page_shows_unlinked_status_and_save_form(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->get(route('upcoming.whatsapp'));
+
+        $response
+            ->assertOk()
+            ->assertSee('Belum terhubung')
+            ->assertSee('Simpan Nomor WhatsApp')
+            ->assertSee('action="'.route('profile.whatsapp.update').'"', false)
+            ->assertDontSee('disabled');
+    }
+
+    public function test_whatsapp_number_can_be_saved_from_ai_whatsapp_page(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->patch(route('profile.whatsapp.update'), [
+                'whatsapp_number' => '081234567890',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('upcoming.whatsapp'));
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'whatsapp_number' => '6281234567890',
+        ]);
+    }
+
+    public function test_whatsapp_number_cannot_be_linked_to_another_user(): void
+    {
+        User::factory()->create([
+            'whatsapp_number' => '6281234567890',
+        ]);
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->from(route('upcoming.whatsapp'))
+            ->patch(route('profile.whatsapp.update'), [
+                'whatsapp_number' => '081234567890',
+            ]);
+
+        $response->assertSessionHasErrors('whatsapp_number');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'whatsapp_number' => null,
+        ]);
     }
 
     public function test_profile_information_can_be_updated(): void

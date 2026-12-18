@@ -2,9 +2,12 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-3 flex-wrap">
             <div>
-                <p class="text-[15px] font-medium" style="color: var(--sys-green);">
-                    Segera hadir · Versi 2.0
-                </p>
+                <span
+                    class="inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold"
+                    style="background: {{ Auth::user()->whatsapp_number ? 'var(--sys-green-tint)' : 'var(--bg-input)' }}; color: {{ Auth::user()->whatsapp_number ? 'var(--sys-green)' : 'var(--label-secondary)' }};"
+                >
+                    {{ Auth::user()->whatsapp_number ? 'Terhubung' : 'Belum terhubung' }}
+                </span>
                 <h1 class="text-[32px] sm:text-[34px] font-bold tracking-[-0.022em] leading-[1.15]"
                     style="color: var(--label-primary);">
                     AI WhatsApp
@@ -13,7 +16,7 @@
         </div>
     </x-slot>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6" x-data="{ joined: false }">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
             {{-- Kolom Kiri: Detail Fitur & Penautan Akun (Opaque Card) --}}
@@ -75,23 +78,38 @@
                     </div>
                 </div>
 
-                {{-- Form Placeholder Tautkan Nomor WA --}}
+                {{-- Form Tautkan Nomor WA --}}
                 <div class="space-y-2.5">
-                    <label for="wa-phone" class="block text-[14px] font-medium" style="color: var(--label-secondary);">
-                        Tautkan nomor WhatsApp (dalam pengembangan)
-                    </label>
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input id="wa-phone" type="text" disabled placeholder="+62 8xx-xxxx-xxxx"
-                               class="hig-input opacity-60 cursor-not-allowed">
-                        <button type="button" @click="joined = true"
-                                class="hig-btn-primary hig-press shrink-0"
-                                :style="joined ? 'background: var(--sys-green-vibrant);' : ''">
-                            <span x-text="joined ? 'Terdaftar di antrean' : 'Beritahu saya'"></span>
-                        </button>
-                    </div>
-                    <p x-show="joined" x-cloak class="text-[13px] font-medium" style="color: var(--sys-green);">
-                        Siap! Notifikasi rilis akan dikirim ke {{ Auth::user()->email }}.
-                    </p>
+                    <form method="POST" action="{{ route('profile.whatsapp.update') }}" class="space-y-2.5">
+                        @csrf
+                        @method('PATCH')
+                        <label for="wa-phone" class="block text-[14px] font-medium" style="color: var(--label-secondary);">
+                            Tautkan nomor WhatsApp
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input
+                                id="wa-phone"
+                                name="whatsapp_number"
+                                type="text"
+                                inputmode="numeric"
+                                autocomplete="tel"
+                                value="{{ old('whatsapp_number', Auth::user()->whatsapp_number) }}"
+                                placeholder="628xxxxxxxxxx"
+                                class="hig-input w-full"
+                            >
+                            <button type="submit" class="hig-btn-primary hig-press shrink-0">
+                                Simpan Nomor WhatsApp
+                            </button>
+                        </div>
+                        @error('whatsapp_number')
+                            <p class="text-[13px] font-medium text-rose-400">{{ $message }}</p>
+                        @enderror
+                    </form>
+                    @if (session('whatsapp-number-updated'))
+                        <p class="text-[13px] font-medium" style="color: var(--sys-green);">
+                            Nomor WhatsApp berhasil disimpan.
+                        </p>
+                    @endif
                 </div>
             </div>
 

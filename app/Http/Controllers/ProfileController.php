@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -35,6 +37,32 @@ class ProfileController extends Controller
         $request->user()->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+
+    public function updateWhatsapp(Request $request): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $phoneNumber = $request->input('whatsapp_number');
+
+        if (is_string($phoneNumber)) {
+            $request->merge([
+                'whatsapp_number' => User::normalizeWhatsappNumber($phoneNumber),
+            ]);
+        }
+
+        $validated = $request->validate([
+            'whatsapp_number' => [
+                'nullable',
+                'string',
+                'max:20',
+                Rule::unique(User::class)->ignore($user->id),
+            ],
+        ]);
+
+        $user->update($validated);
+
+        return Redirect::route('upcoming.whatsapp')->with('whatsapp-number-updated', true);
     }
 
     /**

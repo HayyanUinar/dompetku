@@ -11,19 +11,19 @@ class ProfileUpdateRequest extends FormRequest
 {
     protected function prepareForValidation(): void
     {
-        if (! $this->filled('whatsapp_number')) {
-            $this->merge(['whatsapp_number' => null]);
-
+        if (! $this->has('whatsapp_number')) {
             return;
         }
 
-        $digits = preg_replace('/\D/', '', (string) $this->input('whatsapp_number'));
+        $phoneNumber = $this->input('whatsapp_number');
 
-        if (str_starts_with($digits, '0')) {
-            $digits = '62'.substr($digits, 1);
+        if (! is_string($phoneNumber)) {
+            return;
         }
 
-        $this->merge(['whatsapp_number' => $digits]);
+        $this->merge([
+            'whatsapp_number' => User::normalizeWhatsappNumber($phoneNumber),
+        ]);
     }
 
     /**

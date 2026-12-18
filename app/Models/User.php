@@ -17,6 +17,19 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public static function normalizeWhatsappNumber(?string $number): ?string
+    {
+        $digits = preg_replace('/\D/', '', $number ?? '');
+
+        if ($digits === '') {
+            return null;
+        }
+
+        return str_starts_with($digits, '0')
+            ? '62'.substr($digits, 1)
+            : $digits;
+    }
+
     /**
      * Get the attributes that should be cast.
      *
