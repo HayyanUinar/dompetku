@@ -1,0 +1,598 @@
+/* ========================================================================== 
+   DompetKu — Pro Fintech Apple HIG + Liquid Glass Design System
+   Two-layer architecture: Liquid Glass on chrome, refined opaque cards on content
+   ========================================================================== */
+
+:root {
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, monospace;
+
+  /* Brand & Semantic Palette — Light Mode (Crisp, High-Contrast Fintech) */
+  --sys-blue: #2563EB;
+  --sys-blue-hover: #1D4ED8;
+  --sys-blue-tint: rgba(37, 99, 235, 0.10);
+
+  --sys-green: #059669;
+  --sys-green-vibrant: #10B981;
+  --sys-green-tint: rgba(16, 185, 129, 0.11);
+  --sys-green-border: rgba(16, 185, 129, 0.24);
+
+  --sys-red: #E11D48;
+  --sys-red-vibrant: #F43F5E;
+  --sys-red-tint: rgba(244, 63, 94, 0.10);
+  --sys-red-border: rgba(244, 63, 94, 0.24);
+
+  --sys-indigo: #4F46E5;
+
+  /* Labels (WCAG AA+) */
+  --label-primary: #0F172A;
+  --label-secondary: #64748B;
+  --label-tertiary: #94A3B8;
+
+  /* Content Layer Surfaces — Opaque */
+  --bg-grouped: #F4F6FA;
+  --bg-card: #FFFFFF;
+  --card-border: rgba(15, 23, 42, 0.06);
+  --balance-card-bg: linear-gradient(155deg, #FFFFFF 0%, #F8FAFF 100%);
+  --balance-card-border: rgba(37, 99, 235, 0.12);
+
+  --bg-input: rgba(15, 23, 42, 0.05);
+  --bg-input-focus: #FFFFFF;
+  --bg-segment-track: rgba(15, 23, 42, 0.06);
+  --bg-segment-thumb: #FFFFFF;
+
+  /* Quick Action Tonal Surfaces */
+  --qa-expense-bg: #FFFFFF;
+  --qa-expense-hover: #FFF1F2;
+  --qa-income-bg: #FFFFFF;
+  --qa-income-hover: #ECFDF5;
+
+  /* Hairlines & Elevation */
+  --hairline: rgba(15, 23, 42, 0.08);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+  --thumb-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+  /* Liquid Glass — Chrome Layer Only */
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-bg-popover: rgba(255, 255, 255, 0.88);
+  --glass-bg-solid: #F8FAFC;
+  --glass-inset-top: rgba(255, 255, 255, 0.92);
+  --glass-rim-tl: rgba(255, 255, 255, 0.96);
+  --glass-rim-mid: rgba(15, 23, 42, 0.06);
+  --glass-rim-br: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  /* Single Subtle Architectural Ambient (Zero Neon Slop) */
+  --ambient-top: rgba(37, 99, 235, 0.07);
+  --ambient-side: rgba(79, 70, 229, 0.04);
+
+  /* Speech Bubble & Sheet */
+  --bubble-bg: #FFFFFF;
+  --bubble-border: rgba(15, 23, 42, 0.10);
+  --bubble-shadow: 0 16px 36px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --mascot-shadow-color: rgba(15, 23, 42, 0.18);
+  --sheet-backdrop: rgba(15, 23, 42, 0.42);
+
+  /* Motion */
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-thumb: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sys-blue: #3B82F6;
+    --sys-blue-hover: #60A5FA;
+    --sys-blue-tint: rgba(59, 130, 246, 0.16);
+
+    --sys-green: #34D399;
+    --sys-green-vibrant: #10B981;
+    --sys-green-tint: rgba(16, 185, 129, 0.14);
+    --sys-green-border: rgba(52, 211, 153, 0.24);
+
+    --sys-red: #FB7185;
+    --sys-red-vibrant: #F43F5E;
+    --sys-red-tint: rgba(244, 63, 94, 0.14);
+    --sys-red-border: rgba(251, 113, 133, 0.24);
+
+    --sys-indigo: #818CF8;
+
+    --label-primary: #F8FAFC;
+    --label-secondary: #94A3B8;
+    --label-tertiary: #64748B;
+
+    /* Elevated Obsidian-Slate Layers (Distinct Base vs Card vs Balance Hero) */
+    --bg-grouped: #090B10;
+    --bg-card: #12151E;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --balance-card-bg: linear-gradient(155deg, #1A2033 0%, #131722 52%, #10131C 100%);
+    --balance-card-border: rgba(96, 165, 250, 0.18);
+
+    --bg-input: rgba(255, 255, 255, 0.06);
+    --bg-input-focus: #1B202E;
+    --bg-segment-track: #12151E;
+    --bg-segment-thumb: #232838;
+
+    --qa-expense-bg: linear-gradient(160deg, #1E141A 0%, #16131A 100%);
+    --qa-expense-hover: linear-gradient(160deg, #281820 0%, #1B151E 100%);
+    --qa-income-bg: linear-gradient(160deg, #111F1C 0%, #12191C 100%);
+    --qa-income-hover: linear-gradient(160deg, #142924 0%, #152122 100%);
+
+    --hairline: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 32px rgba(0, 0, 0, 0.30);
+    --thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.40);
+
+    --glass-bg: rgba(18, 21, 30, 0.72);
+    --glass-bg-popover: rgba(22, 26, 38, 0.88);
+    --glass-bg-solid: #141824;
+    --glass-inset-top: rgba(255, 255, 255, 0.14);
+    --glass-rim-tl: rgba(255, 255, 255, 0.28);
+    --glass-rim-mid: rgba(255, 255, 255, 0.05);
+    --glass-rim-br: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.35);
+
+    --ambient-top: rgba(37, 99, 235, 0.14);
+    --ambient-side: rgba(79, 70, 229, 0.09);
+
+    --bubble-bg: #171B26;
+    --bubble-border: rgba(255, 255, 255, 0.12);
+    --bubble-shadow: 0 18px 40px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --mascot-shadow-color: rgba(0, 0, 0, 0.55);
+    --sheet-backdrop: rgba(4, 6, 12, 0.68);
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+body.apple-body {
+  font-family: var(--font-system);
+  color: var(--label-primary);
+  background-color: var(--bg-grouped);
+  background-image:
+    radial-gradient(75% 42% at 50% -8%, var(--ambient-top) 0%, transparent 70%),
+    radial-gradient(45% 35% at 88% 12%, var(--ambient-side) 0%, transparent 72%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================================================== 
+   LIQUID GLASS PRIMITIVE (Functional / Chrome Layer ONLY)
+   ========================================================================== */
+.liquid-glass {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  backdrop-filter: saturate(180%) blur(28px);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inset-top),
+    var(--glass-shadow);
+}
+
+.liquid-glass-popover {
+  background: var(--glass-bg-popover);
+}
+
+.liquid-glass-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--glass-rim-tl) 0%,
+    var(--glass-rim-mid) 38%,
+    var(--glass-rim-mid) 68%,
+    var(--glass-rim-br) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.scroll-edge-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 84px;
+  pointer-events: none;
+  z-index: 30;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-grouped) 0%,
+    rgba(244, 246, 250, 0.55) 55%,
+    transparent 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  .scroll-edge-top {
+    background: linear-gradient(
+      to bottom,
+      var(--bg-grouped) 0%,
+      rgba(9, 11, 16, 0.58) 55%,
+      transparent 100%
+    );
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  .liquid-glass-popover {
+    background: var(--glass-bg-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-popover {
+    background: var(--glass-bg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================================================== 
+   CONTENT LAYER — OPAQUE CARDS, BALANCE HERO & INSET GROUPED LISTS
+   ========================================================================== */
+.hig-card {
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  box-shadow: var(--card-shadow);
+}
+
+.hig-balance-card {
+  background: var(--balance-card-bg);
+  border: 1px solid var(--balance-card-border);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    var(--card-shadow);
+}
+
+.hig-hairline {
+  height: 0.5px;
+  background: var(--hairline);
+}
+
+.hig-list-row {
+  position: relative;
+  min-height: 64px;
+  transition: background-color 160ms var(--ease-ui);
+}
+
+.hig-list-row:hover {
+  background-color: rgba(148, 163, 184, 0.06);
+}
+
+.hig-list-row.has-hairline::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 68px;
+  right: 18px;
+  height: 0.5px;
+  background: var(--hairline);
+}
+
+/* ========================================================================== 
+   PRO FINTECH QUICK ACTION BUTTONS (DI ATAS KARTU SALDO)
+   ========================================================================== */
+.qa-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  text-align: left;
+  transition: transform 120ms var(--ease-ui), border-color 180ms var(--ease-ui), background 180ms var(--ease-ui);
+  box-shadow: var(--card-shadow);
+}
+
+.qa-btn:active {
+  transform: scale(0.97);
+}
+
+.qa-btn-expense {
+  background: var(--qa-expense-bg);
+  border: 1px solid var(--sys-red-border);
+}
+
+.qa-btn-expense:hover {
+  background: var(--qa-expense-hover);
+}
+
+.qa-btn-income {
+  background: var(--qa-income-bg);
+  border: 1px solid var(--sys-green-border);
+}
+
+.qa-btn-income:hover {
+  background: var(--qa-income-hover);
+}
+
+/* ========================================================================== 
+   APPLE HIG CONTROLS (44px min touch targets + press feedback)
+   ========================================================================== */
+.hig-press {
+  transition: transform 120ms var(--ease-ui), background-color 180ms var(--ease-ui), opacity 180ms var(--ease-ui);
+}
+
+.hig-press:active {
+  transform: scale(0.97);
+}
+
+.hig-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.hig-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.hig-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: var(--bg-input);
+  color: var(--label-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hig-btn-secondary:hover {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.hig-btn-destructive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: var(--sys-red-tint);
+  border: 1px solid var(--sys-red-border);
+  color: var(--sys-red);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hig-btn-destructive:hover {
+  background: rgba(244, 63, 94, 0.20);
+}
+
+/* Inputs */
+.hig-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-input);
+  color: var(--label-primary);
+  font-size: 15px;
+  font-weight: 400;
+  transition: box-shadow 180ms var(--ease-ui), background-color 180ms var(--ease-ui), border-color 180ms var(--ease-ui);
+}
+
+.hig-input::placeholder {
+  color: var(--label-tertiary);
+}
+
+.hig-input:focus {
+  outline: none;
+  background: var(--bg-input-focus);
+  border-color: var(--sys-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+/* Segmented Control */
+.hig-segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-segment-track);
+  border: 1px solid var(--card-border);
+  gap: 3px;
+}
+
+.hig-segment-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  transition: all 220ms var(--ease-thumb);
+  text-align: center;
+}
+
+.hig-segment-item[data-active="true"] {
+  background: var(--bg-segment-thumb);
+  color: var(--label-primary);
+  font-weight: 600;
+  box-shadow: var(--thumb-shadow);
+}
+
+/* Category Chip (Quick-Add Sheet) */
+.hig-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--bg-input);
+  border: 1px solid transparent;
+  color: var(--label-secondary);
+  transition: all 160ms var(--ease-ui);
+}
+
+.hig-chip[data-active="true"] {
+  background: var(--sys-blue-tint);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: var(--sys-blue);
+  font-weight: 600;
+}
+
+/* ========================================================================== 
+   FLOATING MASCOT (DOMPI, STATIS) + SOLID ADAPTIVE SPEECH BUBBLE + BACK BTN
+   ========================================================================== */
+.dompi-anchor {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.dompi-anchor > * {
+  pointer-events: auto;
+}
+
+.dompi-bubble {
+  position: relative;
+  width: min(296px, calc(100vw - 48px));
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--bubble-bg);
+  border: 1px solid var(--bubble-border);
+  box-shadow: var(--bubble-shadow);
+  transform-origin: bottom right;
+}
+
+.dompi-bubble::before,
+.dompi-bubble::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.dompi-bubble::before {
+  bottom: -9px;
+  border-width: 9px 8px 0 8px;
+  border-color: var(--bubble-border) transparent transparent transparent;
+}
+
+.dompi-bubble::after {
+  bottom: -8px;
+  border-width: 8px 7px 0 7px;
+  right: 23px;
+  border-color: var(--bubble-bg) transparent transparent transparent;
+}
+
+.dompi-trigger {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.dompi-character {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms var(--ease-ui);
+}
+
+.dompi-trigger:hover .dompi-character {
+  transform: scale(1.06);
+}
+
+.dompi-trigger:active .dompi-character {
+  transform: scale(0.95);
+}
+
+.dompi-ground-shadow {
+  width: 36px;
+  height: 6px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  background: var(--mascot-shadow-color);
+  filter: blur(3px);
+  opacity: 0.6;
+}
+
+.floating-back-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--label-primary);
+  transition: transform 180ms var(--ease-ui);
+}
+
+.floating-back-btn:hover {
+  transform: scale(1.06);
+}
+
+.floating-back-btn:active {
+  transform: scale(0.95);
+}
