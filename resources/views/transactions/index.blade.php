@@ -339,9 +339,16 @@
                                         </span>
 
                                         <div class="min-w-0 flex-1">
-                                            <p class="text-[15px] sm:text-[16px] font-semibold truncate" style="color: var(--label-primary);">
-                                                {{ $item->title }}
-                                            </p>
+                                            <div class="flex items-center gap-1.5">
+                                                <p class="text-[15px] sm:text-[16px] font-semibold truncate" style="color: var(--label-primary);">
+                                                    {{ $item->title }}
+                                                </p>
+                                                @if ($item->source === 'whatsapp')
+                                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                                        WA
+                                                    </span>
+                                                @endif
+                                            </div>
                                             <p class="text-[13px] truncate mt-0.5" style="color: var(--label-secondary);">
                                                 {{ $item->category }}@if ($item->notes) · {{ $item->notes }}@endif
                                             </p>

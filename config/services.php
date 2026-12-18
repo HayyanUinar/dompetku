@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'dompi' => [
+        'secret' => env('DOMPI_BOT_SECRET'),
+    ],
+
 ];
