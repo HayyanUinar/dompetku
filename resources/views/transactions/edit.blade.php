@@ -21,7 +21,7 @@
     </x-slot>
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6" x-data="{ type: '{{ old('type', $transaction->type) }}' }">
-        <div class="hig-card p-6 sm:p-7">
+        <div class="dompi-modal bg-[#121721]/95 backdrop-blur-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] hig-card p-6 sm:p-7">
             <form method="POST" action="{{ route('transactions.update', $transaction) }}" class="space-y-5">
                 @csrf
                 @method('PUT')
@@ -49,7 +49,7 @@
                         Judul transaksi
                     </label>
                     <input id="title" type="text" name="title" value="{{ old('title', $transaction->title) }}" required
-                           class="hig-input">
+                           class="dompi-input hig-input">
                     @error('title') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                 </div>
 
@@ -61,7 +61,7 @@
                         <input id="amount" type="text" name="amount" inputmode="numeric"
                                pattern="[0-9.]*" autocomplete="off" data-rupiah-input
                                value="{{ old('amount', $transaction->amount) }}" required
-                               class="hig-input tabular-nums">
+                               class="dompi-input hig-input tabular-nums">
                         @error('amount') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
 
@@ -71,7 +71,7 @@
                         </label>
                         <input id="transaction_date" type="date" name="transaction_date"
                                value="{{ old('transaction_date', $transaction->transaction_date->format('Y-m-d')) }}" required
-                               class="hig-input">
+                               class="dompi-input hig-input">
                         @error('transaction_date') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
                 </div>
@@ -82,7 +82,7 @@
                     </label>
                     <input id="category" type="text" name="category" list="category-list"
                            value="{{ old('category', $transaction->category) }}" required
-                           class="hig-input">
+                           class="dompi-input hig-input">
                     <datalist id="category-list">
                         <option value="Makanan & Minuman">
                         <option value="Transportasi">
@@ -99,7 +99,7 @@
                     <label for="notes" class="block text-[14px] font-medium mb-1.5" style="color: var(--label-secondary);">
                         Catatan (opsional)
                     </label>
-                    <textarea id="notes" name="notes" rows="3" class="hig-input py-3">{{ old('notes', $transaction->notes) }}</textarea>
+                    <textarea id="notes" name="notes" rows="3" class="dompi-input hig-input py-3">{{ old('notes', $transaction->notes) }}</textarea>
                     @error('notes') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                 </div>
 

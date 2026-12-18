@@ -21,7 +21,7 @@
     </x-slot>
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6" x-data="{ type: '{{ old('type', 'expense') }}' }">
-        <div class="hig-card p-6 sm:p-7">
+        <div class="dompi-modal bg-[#121721]/95 backdrop-blur-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] hig-card p-6 sm:p-7">
             <form method="POST" action="{{ route('transactions.store') }}" class="space-y-5">
                 @csrf
 
@@ -50,7 +50,7 @@
                     </label>
                     <input id="title" type="text" name="title" value="{{ old('title') }}" required
                            placeholder="Contoh: Kopi susu atau Gaji bulanan"
-                           class="hig-input">
+                           class="dompi-input hig-input">
                     @error('title') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                 </div>
 
@@ -62,7 +62,7 @@
                         <input id="amount" type="text" name="amount" inputmode="numeric"
                                pattern="[0-9.]*" autocomplete="off" data-rupiah-input
                                value="{{ old('amount') }}" required placeholder="0"
-                               class="hig-input tabular-nums">
+                               class="dompi-input hig-input tabular-nums">
                         @error('amount') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
 
@@ -72,7 +72,7 @@
                         </label>
                         <input id="transaction_date" type="date" name="transaction_date"
                                value="{{ old('transaction_date', date('Y-m-d')) }}" required
-                               class="hig-input">
+                               class="dompi-input hig-input">
                         @error('transaction_date') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
                 </div>
@@ -83,7 +83,7 @@
                     </label>
                     <input id="category" type="text" name="category" list="category-list" value="{{ old('category') }}" required
                            placeholder="Pilih atau ketik kategori"
-                           class="hig-input">
+                           class="dompi-input hig-input">
                     <datalist id="category-list">
                         <option value="Makanan & Minuman">
                         <option value="Transportasi">
@@ -101,7 +101,7 @@
                         Catatan (opsional)
                     </label>
                     <textarea id="notes" name="notes" rows="3" placeholder="Keterangan tambahan..."
-                              class="hig-input py-3">{{ old('notes') }}</textarea>
+                              class="dompi-input hig-input py-3">{{ old('notes') }}</textarea>
                     @error('notes') <p class="text-[13px] mt-1.5" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                 </div>
 

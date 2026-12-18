@@ -4,6 +4,14 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <script>
+        (() => {
+            const saved = localStorage.getItem('dompetku-theme');
+            if (saved === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+        </script>
 
         <title>{{ config('app.name', 'DompetKu') }}</title>
 
@@ -28,5 +36,34 @@
 
             {{ $slot }}
         </main>
+        <script>
+        (() => {
+            const html = document.documentElement;
+            const btn = document.getElementById('theme-toggle');
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+            if (!btn) return;
+
+            const syncIcons = () => {
+                const isLight = html.getAttribute('data-theme') === 'light';
+                iconSun?.classList.toggle('hidden', isLight);
+                iconMoon?.classList.toggle('hidden', !isLight);
+            };
+
+            syncIcons();
+
+            btn.addEventListener('click', () => {
+                const isLight = html.getAttribute('data-theme') === 'light';
+                if (isLight) {
+                    html.removeAttribute('data-theme');
+                    localStorage.setItem('dompetku-theme', 'dark');
+                } else {
+                    html.setAttribute('data-theme', 'light');
+                    localStorage.setItem('dompetku-theme', 'light');
+                }
+                syncIcons();
+            });
+        })();
+        </script>
     </body>
 </html>

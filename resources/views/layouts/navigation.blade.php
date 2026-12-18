@@ -13,13 +13,25 @@
             </span>
         </a>
 
-        {{-- Trailing: Account Popover (Liquid Glass) --}}
-        <div class="relative" x-data="{ open: false }" @click.outside="open = false">
-            <button type="button" @click="open = !open" aria-label="Menu akun"
-                    class="w-11 h-11 rounded-full flex items-center justify-center font-semibold text-[14px] hig-press"
-                    style="background: var(--bg-input); color: var(--label-primary); border: 1px solid var(--card-border);">
-                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+        {{-- Trailing: Theme Toggle & Account Popover --}}
+        <div class="flex items-center gap-2">
+            <button type="button" id="theme-toggle" aria-label="Ganti tema tampilan"
+                    title="Ganti tema terang / gelap"
+                    class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-zinc-200 hover:bg-white/20 transition-all duration-200 active:scale-95 cursor-pointer">
+                <svg id="icon-sun" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+                <svg id="icon-moon" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
             </button>
+
+            <div class="relative" x-data="{ open: false }" @click.outside="open = false">
+                <button type="button" @click="open = !open" aria-label="Menu akun"
+                        class="w-11 h-11 rounded-full flex items-center justify-center font-semibold text-[14px] hig-press"
+                        style="background: var(--bg-input); color: var(--label-primary); border: 1px solid var(--card-border);">
+                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                </button>
 
             <div x-show="open" x-cloak
                  x-transition:enter="transition ease-out duration-200"
@@ -28,7 +40,7 @@
                  x-transition:leave="transition ease-in duration-150"
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 scale-95"
-                 class="bg-[#141923]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.75)] absolute right-0 mt-3 w-64 rounded-2xl p-2 z-50">
+                 class="dompi-popover bg-[#141923]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.75)] absolute right-0 mt-3 w-64 rounded-2xl p-2 z-50">
 
                 <div class="px-3 py-2.5">
                     <p class="text-[15px] font-semibold truncate" style="color: var(--label-primary);">

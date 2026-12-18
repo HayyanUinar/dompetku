@@ -397,7 +397,7 @@
              ===================================================================== --}}
         <div x-show="addOpen" x-cloak
              role="dialog" aria-modal="true" aria-label="Tambah transaksi baru"
-             class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+             class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm">
             <div @click="addOpen = false"
                  x-show="addOpen"
                  x-transition:enter="transition ease-out duration-200"
@@ -415,7 +415,7 @@
                  x-transition:leave="transition ease-in duration-150"
                  x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                  x-transition:leave-end="opacity-0 translate-y-8 sm:translate-y-4 sm:scale-95"
-                 class="hig-card relative w-full sm:max-w-lg rounded-b-none sm:rounded-[24px] p-5 sm:p-6 max-h-[90dvh] overflow-y-auto z-10">
+                 class="dompi-modal bg-[#121721]/95 backdrop-blur-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] relative w-full sm:max-w-lg rounded-b-none sm:rounded-[24px] p-5 sm:p-6 max-h-[90dvh] overflow-y-auto z-10">
 
                 <div class="sm:hidden w-9 h-1 rounded-full mx-auto mb-4" style="background: var(--label-tertiary); opacity: 0.45;"></div>
 
@@ -455,7 +455,7 @@
                         <input id="qa-amount" x-ref="addAmount" type="text" name="amount" inputmode="numeric"
                                pattern="[0-9.]*" autocomplete="off" data-rupiah-input value="{{ old('amount') }}"
                                required placeholder="0"
-                               class="hig-input tabular-nums text-[24px] font-bold min-h-[56px]">
+                               class="dompi-input hig-input tabular-nums text-[24px] font-bold min-h-[56px]">
                         @error('amount') <p class="text-[13px] mt-1" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
 
@@ -465,7 +465,7 @@
                         </label>
                         <input id="qa-title" type="text" name="title" value="{{ old('title') }}" required
                                placeholder="Contoh: Makan siang atau Gaji bulanan"
-                               class="hig-input">
+                               class="dompi-input hig-input">
                         @error('title') <p class="text-[13px] mt-1" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
 
@@ -482,7 +482,7 @@
                         </div>
                         <input id="qa-category" type="text" name="category" x-model="addCategory" required
                                placeholder="Atau ketik kategori sendiri..."
-                               class="hig-input">
+                               class="dompi-input hig-input">
                         @error('category') <p class="text-[13px] mt-1" style="color: var(--sys-red);">{{ $message }}</p> @enderror
                     </div>
 
@@ -493,7 +493,7 @@
                             </label>
                             <input id="qa-date" type="date" name="transaction_date"
                                    value="{{ old('transaction_date', date('Y-m-d')) }}" required
-                                   class="hig-input">
+                                   class="dompi-input hig-input">
                         </div>
 
                         <div>
@@ -502,7 +502,7 @@
                             </label>
                             <input id="qa-notes" type="text" name="notes" value="{{ old('notes') }}"
                                    placeholder="Keterangan singkat..."
-                                   class="hig-input">
+                                   class="dompi-input hig-input">
                         </div>
                     </div>
 
@@ -520,7 +520,7 @@
              ===================================================================== --}}
         <div x-show="editOpen" x-cloak
              role="dialog" aria-modal="true" aria-label="Detail dan edit transaksi"
-             class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+             class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm">
             <div @click="editOpen = false"
                  x-show="editOpen"
                  x-transition:enter="transition ease-out duration-200"
@@ -538,7 +538,7 @@
                  x-transition:leave="transition ease-in duration-150"
                  x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                  x-transition:leave-end="opacity-0 translate-y-8 sm:translate-y-4 sm:scale-95"
-                 class="hig-card relative w-full sm:max-w-lg rounded-b-none sm:rounded-[24px] p-5 sm:p-6 max-h-[90dvh] overflow-y-auto z-10">
+                 class="dompi-modal bg-[#121721]/95 backdrop-blur-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] relative w-full sm:max-w-lg rounded-b-none sm:rounded-[24px] p-5 sm:p-6 max-h-[90dvh] overflow-y-auto z-10">
 
                 <div class="sm:hidden w-9 h-1 rounded-full mx-auto mb-4" style="background: var(--label-tertiary); opacity: 0.45;"></div>
 
@@ -580,14 +580,14 @@
                                :value="editItem.amount"
                                @input="editItem.amount = formatRibuan($event.target.value)"
                                required
-                               class="hig-input tabular-nums text-[22px] font-bold min-h-[52px]">
+                               class="dompi-input hig-input tabular-nums text-[22px] font-bold min-h-[52px]">
                     </div>
 
                     <div>
                         <label for="ed-title" class="block text-[13px] font-medium mb-1.5" style="color: var(--label-secondary);">
                             Judul transaksi
                         </label>
-                        <input id="ed-title" type="text" name="title" x-model="editItem.title" required class="hig-input">
+                        <input id="ed-title" type="text" name="title" x-model="editItem.title" required class="dompi-input hig-input">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -595,14 +595,14 @@
                             <label for="ed-category" class="block text-[13px] font-medium mb-1.5" style="color: var(--label-secondary);">
                                 Kategori
                             </label>
-                            <input id="ed-category" type="text" name="category" x-model="editItem.category" required class="hig-input">
+                            <input id="ed-category" type="text" name="category" x-model="editItem.category" required class="dompi-input hig-input">
                         </div>
 
                         <div>
                             <label for="ed-date" class="block text-[13px] font-medium mb-1.5" style="color: var(--label-secondary);">
                                 Tanggal
                             </label>
-                            <input id="ed-date" type="date" name="transaction_date" x-model="editItem.transaction_date" required class="hig-input">
+                            <input id="ed-date" type="date" name="transaction_date" x-model="editItem.transaction_date" required class="dompi-input hig-input">
                         </div>
                     </div>
 
@@ -611,7 +611,7 @@
                             Catatan (opsional)
                         </label>
                         <input id="ed-notes" type="text" name="notes" x-model="editItem.notes"
-                               placeholder="Keterangan singkat..." class="hig-input">
+                               placeholder="Keterangan singkat..." class="dompi-input hig-input">
                     </div>
 
                     <div class="pt-1">
