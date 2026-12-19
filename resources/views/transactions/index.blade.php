@@ -344,8 +344,13 @@
                                                     {{ $item->title }}
                                                 </p>
                                                 @if ($item->source === 'whatsapp')
-                                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                                                        WA
+                                                    <span
+                                                        title="Dicatat via WhatsApp (Dompi AI)"
+                                                        class="inline-flex items-center justify-center text-emerald-500 shrink-0"
+                                                    >
+                                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-label="WhatsApp">
+                                                            <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.489 1.339 5.008L2 22l5.106-1.339a9.97 9.97 0 0 0 4.925 1.298h.004c5.524 0 10.02-4.496 10.02-10.02C22.055 6.495 17.556 2 12.031 2zm5.822 14.236c-.245.69-1.43 1.32-1.978 1.402-.507.076-1.164.108-1.88-.119-.435-.138-.994-.322-1.711-.631-3.012-1.3-4.978-4.337-5.128-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.514.25.6.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.67 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.17 1.415z"/>
+                                                        </svg>
                                                     </span>
                                                 @endif
                                             </div>
@@ -681,13 +686,13 @@
             </div>
 
             <p class="text-xs leading-relaxed max-w-[280px] text-zinc-200">
-                Hai! Sebentar lagi kamu bisa catat pengeluaran cukup lewat <strong class="text-white font-semibold">Chat AI WhatsApp</strong> lho—langsung masuk ke dashboard ini.
+                Hai! <strong class="text-white font-semibold">Dompi AI</strong> sudah aktif nih—catat pengeluaran cukup lewat <strong class="text-white font-semibold">Chat WhatsApp</strong>, langsung masuk ke dashboard ini!
             </p>
 
             <div class="mt-2">
                 <a href="{{ route('upcoming.whatsapp') }}"
                    class="font-semibold text-sky-400 hover:text-sky-300 transition-colors">
-                    Detail &rsaquo;
+                    Buka Dompi AI &rsaquo;
                 </a>
             </div>
         </div>

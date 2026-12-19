@@ -21,7 +21,11 @@ class ProfileTest extends TestCase
         $response
             ->assertOk()
             ->assertSee('name="whatsapp_number"', false)
-            ->assertSee('placeholder="628xxxxxxxxxx"', false);
+            ->assertSee('placeholder="628xxxxxxxxxx"', false)
+            ->assertSee('Pengaturan Profil')
+            ->assertSee('Informasi Akun')
+            ->assertSee('Keamanan')
+            ->assertSee('Hapus Akun');
     }
 
     public function test_ai_whatsapp_page_shows_unlinked_status_and_save_form(): void
@@ -34,8 +38,12 @@ class ProfileTest extends TestCase
 
         $response
             ->assertOk()
+            ->assertSee('Aktif · Versi 2.0')
             ->assertSee('Belum terhubung')
             ->assertSee('Simpan Nomor WhatsApp')
+            ->assertSee('+62 895-2725-0532')
+            ->assertSee('Chat Dompi di WhatsApp')
+            ->assertSee('https://wa.me/6289527250532', false)
             ->assertSee('action="'.route('profile.whatsapp.update').'"', false)
             ->assertDontSee('disabled');
     }

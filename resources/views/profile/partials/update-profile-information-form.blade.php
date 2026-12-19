@@ -1,11 +1,10 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Profile Information') }}
+        <h2 class="text-lg font-semibold" style="color: var(--label-primary);">
+            Informasi Akun
         </h2>
-
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __("Update your account's profile information and email address.") }}
+        <p class="mt-1 text-sm" style="color: var(--label-secondary);">
+            Perbarui nama, alamat email, dan nomor WhatsApp Dompi AI.
         </p>
     </header>
 
@@ -13,28 +12,28 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-5">
         @csrf
         @method('patch')
 
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <label for="name" class="block text-sm font-medium mb-1.5" style="color: var(--label-secondary);">Nama Lengkap</label>
+            <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required autofocus autocomplete="name" class="dompi-input w-full rounded-2xl px-4 py-3 text-sm">
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
+            <label for="email" class="block text-sm font-medium mb-1.5" style="color: var(--label-secondary);">Alamat Email</label>
+            <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required autocomplete="username" class="dompi-input w-full rounded-2xl px-4 py-3 text-sm">
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
                 <div>
-                    <p class="text-sm mt-2 text-gray-800">
-                        {{ __('Your email address is unverified.') }}
+                    <p class="text-sm mt-2" style="color: var(--label-secondary);">
+                        Alamat email kamu belum terverifikasi.
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            {{ __('Click here to re-send the verification email.') }}
+                        <button form="send-verification" class="underline text-sm" style="color: var(--sys-blue);">
+                            Kirim ulang email verifikasi.
                         </button>
                     </p>
 
@@ -49,8 +48,8 @@
         </div>
 
         <div>
-            <label for="whatsapp_number" class="block text-sm font-medium text-zinc-300 mb-1.5">
-                Nomor WhatsApp (untuk Dompi AI)
+            <label for="whatsapp_number" class="block text-sm font-medium mb-1.5" style="color: var(--label-secondary);">
+                Nomor WhatsApp (Dompi AI)
             </label>
             <input
                 id="whatsapp_number"
@@ -59,16 +58,28 @@
                 inputmode="numeric"
                 placeholder="628xxxxxxxxxx"
                 value="{{ old('whatsapp_number', $user->whatsapp_number) }}"
-                class="dompi-input w-full rounded-xl px-4 py-2.5 text-sm"
+                class="dompi-input w-full rounded-2xl px-4 py-3 text-sm"
             >
-            <p class="mt-1 text-xs text-zinc-400">
+            <p class="mt-1 text-xs" style="color: var(--label-tertiary);">
                 Gunakan format 628xxx (atau 08xxx, akan otomatis dikonversi ke 628xxx).
             </p>
+            @if (filled($user->whatsapp_number))
+                <div class="mt-2 flex items-center gap-2 text-xs">
+                    <span class="inline-flex items-center rounded-full px-2.5 py-1 font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        Terhubung
+                    </span>
+                    <a href="{{ route('upcoming.whatsapp') }}" class="font-medium" style="color: var(--sys-blue);">
+                        Buka halaman Dompi AI ›
+                    </a>
+                </div>
+            @endif
             <x-input-error class="mt-2" :messages="$errors->get('whatsapp_number')" />
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-white font-semibold px-5 py-2.5 rounded-2xl transition-colors">
+                Simpan
+            </button>
 
             @if (session('status') === 'profile-updated')
                 <p

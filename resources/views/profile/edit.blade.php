@@ -1,29 +1,32 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
+        <div></div>
     </x-slot>
 
-    <div class="pt-24 pb-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+    <div class="max-w-2xl mx-auto px-4 pt-6 pb-16 space-y-6">
+        <div class="space-y-2">
+            <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-2 text-sm font-medium" style="color: var(--sys-blue);">
+                <span aria-hidden="true">←</span>
+                Kembali ke Ringkasan
+            </a>
+            <h1 class="text-[32px] sm:text-[34px] font-bold tracking-[-0.022em]" style="color: var(--label-primary);">
+                Pengaturan Profil
+            </h1>
+            <p class="text-sm" style="color: var(--label-secondary);">
+                Kelola informasi akun, nomor WhatsApp Dompi AI, dan keamanan kata sandi.
+            </p>
         </div>
+
+        <section class="liquid-glass rounded-3xl p-6">
+            @include('profile.partials.update-profile-information-form')
+        </section>
+
+        <section class="liquid-glass rounded-3xl p-6">
+            @include('profile.partials.update-password-form')
+        </section>
+
+        <section class="liquid-glass rounded-3xl p-6 border border-rose-500/25">
+            @include('profile.partials.delete-user-form')
+        </section>
     </div>
 </x-app-layout>

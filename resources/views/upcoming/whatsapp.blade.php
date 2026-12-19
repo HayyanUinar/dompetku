@@ -2,12 +2,16 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-3 flex-wrap">
             <div>
-                <span
-                    class="inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold"
-                    style="background: {{ Auth::user()->whatsapp_number ? 'var(--sys-green-tint)' : 'var(--bg-input)' }}; color: {{ Auth::user()->whatsapp_number ? 'var(--sys-green)' : 'var(--label-secondary)' }};"
-                >
-                    {{ Auth::user()->whatsapp_number ? 'Terhubung' : 'Belum terhubung' }}
-                </span>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                        Aktif · Versi 2.0
+                    </span>
+                    <span
+                        class="inline-flex items-center rounded-full px-3 py-1 text-[13px] font-semibold {{ Auth::user()->whatsapp_number ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-400 border border-amber-500/30' }}"
+                    >
+                        {{ Auth::user()->whatsapp_number ? 'Terhubung' : 'Belum terhubung' }}
+                    </span>
+                </div>
                 <h1 class="text-[32px] sm:text-[34px] font-bold tracking-[-0.022em] leading-[1.15]"
                     style="color: var(--label-primary);">
                     AI WhatsApp
@@ -111,6 +115,57 @@
                         </p>
                     @endif
                 </div>
+
+                @php
+                    $botNumber = config('services.dompi.bot_number', '6289527250532');
+                    $botDisplay = '+62 895-2725-0532';
+                    $waLink = 'https://wa.me/' . $botNumber . '?text=' . urlencode('Halo Dompi');
+                    $hasWa = filled(Auth::user()->whatsapp_number);
+                @endphp
+
+                <div class="liquid-glass rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-semibold" style="color: var(--label-primary);">Mulai Chat dengan Dompi AI</h3>
+                            <p class="text-xs mt-0.5" style="color: var(--label-secondary);">Nomor bot resmi DompetKu</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium {{ $hasWa ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-400 border border-amber-500/30' }}">
+                            {{ $hasWa ? 'Siap dipakai' : 'Tautkan nomor dulu' }}
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 bg-white/5 border border-white/10">
+                        <div>
+                            <div class="text-[11px]" style="color: var(--label-secondary);">Nomor WhatsApp Bot</div>
+                            <div class="text-sm font-semibold tabular-nums" style="color: var(--label-primary);">{{ $botDisplay }}</div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="navigator.clipboard.writeText('{{ $botNumber }}'); this.innerText='Tersalin!'; setTimeout(() => this.innerText='Salin', 1800);"
+                            class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                            style="color: var(--label-primary);"
+                        >
+                            Salin
+                        </button>
+                    </div>
+
+                    <ol class="text-xs space-y-1.5 list-decimal list-inside" style="color: var(--label-secondary);">
+                        <li>Pastikan nomor WhatsApp pribadimu sudah disimpan pada form di atas.</li>
+                        <li>Klik tombol di bawah lalu kirim pesan santai seperti <em>"beli kopi 18rb"</em> atau <em>"cek saldo"</em>.</li>
+                    </ol>
+
+                    <a
+                        href="{{ $waLink }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm shadow-[0_10px_25px_-8px_rgba(16,185,129,0.55)] transition-all active:scale-[0.98]"
+                    >
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.489 1.339 5.008L2 22l5.106-1.339a9.97 9.97 0 0 0 4.925 1.298h.004c5.524 0 10.02-4.496 10.02-10.02C22.055 6.495 17.556 2 12.031 2zm5.822 14.236c-.245.69-1.43 1.32-1.978 1.402-.507.076-1.164.108-1.88-.119-.435-.138-.994-.322-1.711-.631-3.012-1.3-4.978-4.337-5.128-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.514.25.6.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.67 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.17 1.415z"/>
+                        </svg>
+                        Chat Dompi di WhatsApp
+                    </a>
+                </div>
             </div>
 
             {{-- Kolom Kanan: Simulasi Chat iOS-Style dengan Floating Glass Header --}}
@@ -181,9 +236,6 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-3 text-center text-[12px]" style="color: var(--label-secondary);">
-                    Integrasi API WhatsApp & AI dijadwalkan pada rilis berikutnya.
-                </div>
             </div>
 
         </div>

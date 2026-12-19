@@ -37,6 +37,7 @@ return [
 
     'dompi' => [
         'secret' => env('DOMPI_BOT_SECRET'),
+        'bot_number' => env('DOMPI_BOT_NUMBER', '6289527250532'),
     ],
 
 ];
