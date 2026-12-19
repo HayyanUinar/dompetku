@@ -1,58 +1,182 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DompetKu - Personal Finance Tracker & Dompi AI WhatsApp
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**DompetKu** adalah aplikasi pencatatan keuangan pribadi berbasis web (*multi-user*) dengan antarmuka modern bergaya **Apple HIG (Deep Graphite + Liquid Glass)** yang mendukung **Dark Mode & Light Mode**, fitur **Rekap Keuangan Mingguan & Bulanan**, serta integrasi asisten pintar **Dompi AI via WhatsApp** untuk mencatat transaksi melalui **Teks**, **Foto Struk**, dan **Voice Note (Suara)**.
 
-## About Laravel
+Live Demo: [https://dompetku.hamumu.my.id](https://dompetku.hamumu.my.id)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Aplikasi Web
 
-## Learning Laravel
+- **Multi-User & Autentikasi Aman:** Setiap pengguna memiliki data transaksi, saldo, dan koneksi WhatsApp yang terisolasi secara privat.
+- **Ringkasan Saldo Real-Time:** Menampilkan sisa saldo, total pemasukan, total pengeluaran, serta proporsi arus kas secara langsung.
+- **Pencatatan Transaksi Cepat:** Tambah, edit, hapus, filter (*Semua / Pemasukan / Pengeluaran*), dan cari transaksi dengan format angka ribuan otomatis (`Rp 2.000.000`).
+- **Rekap Keuangan Mingguan & Bulanan:** Pantau arus kas per periode lengkap dengan navigasi periode sebelumnya, grafik batang perbandingan, dan breakdown persentase per kategori.
+- **Desain Modern:** Tema *Deep Graphite + Liquid Glass* untuk Dark Mode dan *Apple Clean Light* untuk Light Mode dengan toggle cepat di floating navbar.
+- **Pengaturan Profil & Koneksi WhatsApp:** Kelola informasi akun, kata sandi, serta menautkan nomor WhatsApp ke akun DompetKu.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Dompi AI via WhatsApp
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Pencatatan via Teks Natural:** Kirim pesan seperti `beli kopi susu 25rb` atau `dapat freelance 500rb`; AI mengekstrak tipe, nominal, judul, dan kategori.
+- **Pencatatan via Foto Struk:** Kirim foto struk belanja atau screenshot transfer; Gemini 2.5 Flash membaca Grand Total dan mencatatnya otomatis.
+- **Pencatatan via Voice Note:** Kirim suara seperti `tadi makan ayam geprek dua puluh dua ribu` atau `cek saldo sekarang`.
+- **Cek Saldo & Ringkasan Instan:** Ketik `cek saldo` atau `rekap` untuk melihat sisa saldo dan ringkasan terbaru.
+- **Indikator Sumber Transaksi:** Transaksi dari WhatsApp tampil di dashboard dengan ikon WhatsApp.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Arsitektur Sistem
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Backend Laravel menjadi *Single Source of Truth* untuk validasi, relasi multi-user, dan penyimpanan database. n8n bertugas sebagai orchestrator dan Gemini 2.5 Flash sebagai multimodal AI parser.
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+User (Teks / Foto Struk / Voice Note)
+   |
+   v
+[WhatsApp] --> [WAHA (WhatsApp HTTP API)]
+                      | Webhook: event message
+                      v
+               [n8n Workflow]
+                 | 1. Filter dan normalisasi nomor WA
+                 | 2. Unduh media untuk foto atau voice note
+                 | 3. Gemini 2.5 Flash menghasilkan JSON
+                 | 4. HTTP Request dengan X-DOMPI-SECRET
+                 v
+               [Laravel API DompetKu]
+                      |
+                      v
+               [MySQL Database]
+                      |
+                      v
+               [Balasan ke WAHA --> WhatsApp User]
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Teknologi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Lapisan | Teknologi |
+| :--- | :--- |
+| Backend & Web | Laravel, PHP, MySQL |
+| Frontend & UI | Blade, Tailwind CSS, Vite, Apple HIG Liquid Glass |
+| AI Multimodal | Google Gemini 2.5 Flash |
+| Workflow Orchestrator | n8n (Self-Hosted) |
+| WhatsApp Gateway | WAHA (NOWEB Engine) |
+| Infrastruktur | VPS Linux + aaPanel + HTTPS/SSL |
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Instalasi Lokal
 
-## Security Vulnerabilities
+### 1. Clone Repositori
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/HayyanUinar/dompetku.git
+cd dompetku
+```
 
-## License
+### 2. Install Dependensi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer install
+npm install
+```
+
+### 3. Konfigurasi Environment
+
+Salin `.env.example` menjadi `.env`, lalu sesuaikan database dan konfigurasi bot Dompi AI:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Tambahkan variabel berikut ke `.env`:
+
+```env
+DOMPI_BOT_SECRET=isi_dengan_kode_rahasia_acak_panjang
+DOMPI_BOT_NUMBER=6289527250532
+```
+
+### 4. Migrasi Database & Build Asset
+
+```bash
+php artisan migrate
+npm run build
+```
+
+### 5. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka `http://127.0.0.1:8000` di browser.
+
+---
+
+## Dokumentasi API Bot
+
+Seluruh endpoint bot diproteksi menggunakan header `X-DOMPI-SECRET` yang dicocokkan dengan `DOMPI_BOT_SECRET` di `.env`.
+
+### Catat Transaksi Baru
+
+- Endpoint: `POST /api/bot/transactions`
+- Headers:
+  - `Content-Type: application/json`
+  - `Accept: application/json`
+  - `X-DOMPI-SECRET: <DOMPI_BOT_SECRET>`
+
+```json
+{
+  "whatsapp_number": "6282164701532",
+  "type": "expense",
+  "amount": 25000,
+  "title": "Es Kopi Susu",
+  "category": "Makanan & Minuman",
+  "note": "Dicatat via Dompi AI WhatsApp"
+}
+```
+
+### Cek Ringkasan Saldo
+
+- Endpoint: `GET /api/bot/summary?whatsapp_number=6282164701532`
+- Headers:
+  - `Accept: application/json`
+  - `X-DOMPI-SECRET: <DOMPI_BOT_SECRET>`
+
+---
+
+## Setup Integrasi WAHA & n8n
+
+1. **WAHA:**
+   - Buat dan jalankan sesi WhatsApp, misalnya `sesi_1`, lalu scan QR Code menggunakan nomor WhatsApp bot.
+   - Pastikan status sesi menjadi `WORKING`.
+   - Arahkan Webhook URL sesi ke Production Webhook URL n8n, misalnya `https://n8n.domainmu.com/webhook/dompi-wa`, dengan event `message`.
+
+2. **n8n:**
+   - Import workflow Dompi AI yang digunakan pada deployment.
+   - Isi node konfigurasi dengan URL WAHA, API key WAHA jika digunakan, URL DompetKu, secret Dompi, dan API key Gemini.
+   - Pastikan nilai `cfg_dompi_secret` sama dengan `DOMPI_BOT_SECRET` di `.env`.
+   - Simpan dan aktifkan workflow.
+
+---
+
+## Deploy Update ke Server Produksi
+
+```bash
+cd /www/wwwroot/dompetku.hamumu.my.id
+git pull origin main
+npm run build
+php artisan migrate --force
+php artisan view:clear
+php artisan optimize
+```
+
+---
+
+## Lisensi
+
+Proyek ini dikembangkan sebagai bagian dari pengembangan aplikasi web dan integrasi AI. Bebas digunakan dan dikembangkan lebih lanjut untuk kebutuhan pembelajaran.
