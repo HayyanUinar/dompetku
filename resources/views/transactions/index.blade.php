@@ -262,18 +262,21 @@
                         <button type="button" role="tab" @click="type = ''"
                                 :aria-selected="type === ''"
                                 :data-active="type === '' ? 'true' : 'false'"
+                                :class="type === '' ? 'dompi-active-solid' : ''"
                                 class="hig-segment-item">
                             Semua
                         </button>
                         <button type="button" role="tab" @click="type = 'income'"
                                 :aria-selected="type === 'income'"
                                 :data-active="type === 'income' ? 'true' : 'false'"
+                                :class="type === 'income' ? 'dompi-active-solid' : ''"
                                 class="hig-segment-item">
                             Pemasukan
                         </button>
                         <button type="button" role="tab" @click="type = 'expense'"
                                 :aria-selected="type === 'expense'"
                                 :data-active="type === 'expense' ? 'true' : 'false'"
+                                :class="type === 'expense' ? 'dompi-active-solid' : ''"
                                 class="hig-segment-item">
                             Pengeluaran
                         </button>
@@ -451,10 +454,12 @@
 
                     <div class="hig-segmented w-full">
                         <button type="button" @click="addType = 'expense'" class="hig-segment-item"
+                                :class="addType === 'expense' ? 'dompi-active-solid' : ''"
                                 :data-active="addType === 'expense' ? 'true' : 'false'">
                             Pengeluaran
                         </button>
                         <button type="button" @click="addType = 'income'" class="hig-segment-item"
+                                :class="addType === 'income' ? 'dompi-active-solid' : ''"
                                 :data-active="addType === 'income' ? 'true' : 'false'">
                             Pemasukan
                         </button>
@@ -489,6 +494,7 @@
                             <template x-for="chip in (addType === 'income' ? incomeChips : expenseChips)" :key="chip">
                                 <button type="button" @click="addCategory = chip"
                                         :data-active="addCategory === chip ? 'true' : 'false'"
+                                        :class="addCategory === chip ? 'dompi-active-solid' : ''"
                                         class="hig-chip hig-press" x-text="chip"></button>
                             </template>
                         </div>
@@ -574,10 +580,12 @@
 
                     <div class="hig-segmented w-full">
                         <button type="button" @click="editItem.type = 'expense'" class="hig-segment-item"
+                                :class="editItem.type === 'expense' ? 'dompi-active-solid' : ''"
                                 :data-active="editItem.type === 'expense' ? 'true' : 'false'">
                             Pengeluaran
                         </button>
                         <button type="button" @click="editItem.type = 'income'" class="hig-segment-item"
+                                :class="editItem.type === 'income' ? 'dompi-active-solid' : ''"
                                 :data-active="editItem.type === 'income' ? 'true' : 'false'">
                             Pemasukan
                         </button>
@@ -691,7 +699,7 @@
 
             <div class="mt-2">
                 <a href="{{ route('upcoming.whatsapp') }}"
-                   class="font-semibold text-sky-400 hover:text-sky-300 transition-colors">
+                   class="font-semibold transition-colors" style="color: #3898FF;">
                     Buka Dompi AI &rsaquo;
                 </a>
             </div>

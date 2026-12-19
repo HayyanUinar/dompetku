@@ -68,7 +68,7 @@
                     <span class="inline-flex items-center rounded-full px-2.5 py-1 font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                         Terhubung
                     </span>
-                    <a href="{{ route('upcoming.whatsapp') }}" class="font-medium" style="color: var(--sys-blue);">
+                    <a href="{{ route('upcoming.whatsapp') }}" class="font-medium" style="color: #3898FF;">
                         Buka halaman Dompi AI ›
                     </a>
                 </div>
@@ -77,7 +77,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-white font-semibold px-5 py-2.5 rounded-2xl transition-colors">
+            <button type="submit" class="dompi-active-solid rounded-2xl px-5 py-2.5 transition-colors">
                 Simpan
             </button>
 

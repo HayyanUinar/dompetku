@@ -49,7 +49,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-white font-semibold px-5 py-2.5 rounded-2xl transition-colors">
+            <button type="submit" class="dompi-active-solid rounded-2xl px-5 py-2.5 transition-colors">
                 Simpan
             </button>
 
