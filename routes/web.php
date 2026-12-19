@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecapController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/ai-whatsapp', [TransactionController::class, 'upcomingWhatsapp'])
         ->name('upcoming.whatsapp');
+    Route::get('/rekap', [RecapController::class, 'index'])->name('recap.index');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
